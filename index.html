@@ -6,21 +6,21 @@
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#03c75a" />
 
-<title>블로그 키워드 검색 — 네이버 검색량·포화도·상위 블로그 한 번에 (무료)</title>
-<meta name="description" content="키워드 하나로 네이버 월간 검색량(PC·모바일), 총 블로그 문서수, 포화도, 연관 키워드, 상위 15개 블로그 글과 추정 블로그 지수까지. 내 API 키로만 조회하고 서버에 저장하지 않습니다. 무료, 설치 없음." />
+<title>무제한 블로그 키워드 — 네이버 검색량·포화도·상위 블로그 무료 조회</title>
+<meta name="description" content="키워드 하나로 네이버 월간 검색량(PC·모바일), 총 블로그 문서수, 포화도, 연관 키워드, 상위 15개 블로그 글과 추정 블로그 지수까지. 본인 네이버 무료 키로 하루 25,000회까지 무료 조회. 설치 없음, 키는 서버에 저장하지 않습니다." />
 <meta name="robots" content="index,follow" />
-<meta name="author" content="블로그 키워드 검색" />
+<meta name="author" content="무제한 블로그 키워드" />
 <link rel="canonical" href="https://jbhrg2015-tony.github.io/naver-keyword-tool/" />
 
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="블로그 키워드 검색" />
-<meta property="og:title" content="블로그 키워드 검색 — 네이버 검색량·포화도·상위 블로그" />
-<meta property="og:description" content="키워드 하나로 월간 검색량, 총 문서수, 포화도, 연관 키워드, 상위 15개 글과 추정 블로그 지수까지. 내 키로만 조회, 서버 저장 없음." />
+<meta property="og:site_name" content="무제한 블로그 키워드" />
+<meta property="og:title" content="무제한 블로그 키워드 — 네이버 검색량·포화도·상위 블로그" />
+<meta property="og:description" content="키워드 하나로 월간 검색량, 총 문서수, 포화도, 연관 키워드, 상위 15개 글과 추정 블로그 지수까지. 본인 네이버 무료 키로 하루 25,000회까지 무료 조회." />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://jbhrg2015-tony.github.io/naver-keyword-tool/" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="블로그 키워드 검색" />
-<meta name="twitter:description" content="네이버 키워드 검색량·포화도·상위 블로그를 한 화면에서. 무료." />
+<meta name="twitter:title" content="무제한 블로그 키워드 — 네이버 검색량·포화도·상위 블로그" />
+<meta name="twitter:description" content="네이버 키워드 검색량·포화도·상위 블로그를 한 화면에서. 본인 무료 키로 하루 25,000회까지, 무료." />
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2303c75a'/%3E%3Ccircle cx='28' cy='28' r='11' fill='none' stroke='white' stroke-width='6'/%3E%3Cpath d='M36 36l10 10' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
 
@@ -33,13 +33,13 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "블로그 키워드 검색",
+      "name": "무제한 블로그 키워드",
       "url": "https://jbhrg2015-tony.github.io/naver-keyword-tool/",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "inLanguage": "ko",
       "browserRequirements": "자바스크립트가 켜진 최신 브라우저",
-      "description": "네이버 월간 검색량, 총 블로그 문서수, 포화도, 연관 키워드, 상위 블로그 글과 추정 블로그 지수를 한 화면에서 보는 무료 도구입니다.",
+      "description": "네이버 월간 검색량, 총 블로그 문서수, 포화도, 연관 키워드, 상위 블로그 글과 추정 블로그 지수를 한 화면에서 보는 무료 도구입니다. 본인 네이버 무료 키로 하루 25,000회까지 무료로 조회합니다.",
       "featureList": [
         "네이버 검색광고 API 기반 월간 검색량(PC·모바일)",
         "네이버 검색 API 기반 총 블로그 문서수와 상위 15개 글",
@@ -322,6 +322,44 @@
   .key-note{ margin:10px 0 0; font-size:12px; color:var(--sub); line-height:1.65; }
   .key-note b{ color:var(--ink-2); }
 
+  /* 화면으로 보는 발급 가이드(접힘) */
+  .shotguide{ margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); }
+  .shotguide > summary{
+    display:flex; align-items:center; gap:7px;
+    list-style:none; cursor:pointer;
+    padding:9px 11px;
+    border:1px solid #cfe9da; border-radius:11px; background:var(--green-weak);
+    font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.2px;
+  }
+  .shotguide > summary::-webkit-details-marker{ display:none !important; }
+  .shotguide > summary::marker{ content:'' !important; }
+  .shotguide > summary:hover{ border-color:var(--green); }
+  .shotguide > summary .sg-ico{ font-size:14px; line-height:1; }
+  .shotguide > summary .sg-meta{
+    margin-left:auto; padding:3px 8px;
+    border:1px solid #cfe9da; border-radius:999px; background:#fff;
+    font-size:10.5px; font-weight:800; color:var(--green-ink); letter-spacing:0;
+  }
+  .shotguide > summary .chev{ font-size:10px; color:var(--green-ink); transition:transform .18s; }
+  .shotguide[open] > summary .chev{ transform:rotate(180deg); }
+  .sg-body{ padding:2px 1px 0; }
+  .sg-lead{ margin:11px 0 0; font-size:12.5px; line-height:1.65; color:var(--ink-2); }
+  .sg-lead b{ color:var(--ink); }
+  .sg-step{ margin-top:13px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; }
+  .sg-step-head{ display:flex; align-items:center; gap:8px; padding:10px 12px; background:#fbfcfd; border-bottom:1px solid var(--line-soft); }
+  .sg-no{ flex:none; width:20px; height:20px; border-radius:6px; background:var(--green); color:#fff; font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .sg-step-head b{ font-size:12.5px; font-weight:800; letter-spacing:-.2px; color:var(--ink); }
+  .sg-step-head .sg-host{ margin-left:auto; font-size:10.5px; font-weight:700; color:var(--sub); white-space:nowrap; }
+  .sg-steps{ margin:0; padding:11px 13px 5px 28px; }
+  .sg-steps li{ font-size:12px; line-height:1.6; color:var(--ink-2); }
+  .sg-steps li b{ color:var(--ink); font-weight:700; }
+  .sg-steps li + li{ margin-top:3px; }
+  .sg-shot{ display:block; margin:0; padding:0 11px 11px; }
+  .sg-shot img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  .sg-shot figcaption{ margin-top:6px; font-size:11px; color:var(--sub); text-align:right; }
+  .sg-note{ margin:12px 0 0; padding:10px 12px; border:1px solid var(--line-soft); border-radius:10px; background:#fbfcfd; font-size:11.5px; line-height:1.65; color:var(--sub); }
+  .sg-note b{ color:var(--ink-2); }
+
   /* ---------- 4. 쿠팡 배너 ---------- */
   .pick{
     margin-top:16px; padding:16px 18px 14px;
@@ -346,8 +384,14 @@
   .pick-name{ display:block; font-size:15px; font-weight:800; line-height:1.35; letter-spacing:-.2px; }
   .pick-desc{ display:block; margin-top:3px; font-size:12.5px; color:var(--ink-2); line-height:1.5; }
   .pick-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:7px; }
-  .pick-price{ font-size:13.5px; font-weight:800; color:var(--ink); }
-  .pick-price del{ margin-left:4px; font-weight:500; color:var(--sub); font-size:12px; }
+  .pick-price{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; font-size:13.5px; font-weight:800; color:var(--ink); }
+  .pick-price strong{ font-size:15px; font-weight:800; letter-spacing:-.3px; }
+  .pick-price del{ font-weight:500; color:var(--sub); font-size:12px; }
+  .pick-off{
+    flex:none; padding:2px 6px; border-radius:6px;
+    background:var(--red-weak); color:var(--red-ink);
+    font-size:11px; font-weight:800; letter-spacing:-.2px;
+  }
   .pick-cta{
     display:inline-flex; align-items:center; gap:4px;
     height:32px; padding:0 12px; border-radius:9px;
@@ -555,6 +599,17 @@
     .rank-table .date-td{ display:none; }
     .rank-table .badge-td{ grid-area:badge; align-self:start; }
     .rank-table .post-desc{ -webkit-line-clamp:2; }
+    /* 화면 가이드 */
+    .shotguide > summary{ gap:6px; padding:9px 10px; font-size:12.5px; }
+    .shotguide > summary .sg-meta{ display:none; }
+    .sg-lead{ font-size:12px; }
+    .sg-step-head{ flex-wrap:wrap; gap:5px 8px; padding:9px 11px; }
+    .sg-step-head b{ font-size:12px; }
+    .sg-step-head .sg-host{ margin-left:0; width:100%; font-size:10.5px; }
+    .sg-steps{ padding:10px 12px 4px 23px; }
+    .sg-steps li{ font-size:12px; }
+    .sg-shot{ padding:0 10px 10px; }
+    .sg-note{ font-size:11.5px; }
   }
   @media (prefers-reduced-motion:reduce){
     html{ scroll-behavior:auto; }
@@ -567,8 +622,8 @@
 
   <!-- ============ 1. 사이트 이름 ============ -->
   <header class="site-head">
-    <h1 class="site-name">블로그 키워드 검색<span class="dot">.</span></h1>
-    <p class="site-tag">키워드 하나로 검색량·포화도·상위 블로그까지. 네이버 데이터를 내 키로 직접 조회합니다.</p>
+    <h1 class="site-name">무제한 블로그 키워드<span class="dot">.</span></h1>
+    <p class="site-tag">키워드 하나로 검색량·포화도·상위 블로그까지. 본인 네이버 무료 키로 하루 25,000회까지 무료 조회합니다.</p>
     <p class="site-nav">글 점검은 <a href="https://jbhrg2015-tony.github.io/naver-blog-checker/" target="_blank" rel="noopener">블로그 체커</a>에서 ↗</p>
   </header>
 
@@ -681,6 +736,71 @@
             </label>
           </div>
         </details>
+
+        <details class="shotguide" id="shotGuide">
+          <summary>
+            <span class="sg-ico" aria-hidden="true">📸</span>
+            <span>화면으로 보는 1분 발급 가이드</span>
+            <span class="sg-meta">키 값은 모두 가림</span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="sg-body">
+            <p class="sg-lead">
+              네이버 화면에서 <b>어디를 눌러 무엇을 복사하는지</b> 순서대로 담았어요.
+              그림 속 숫자·키는 모두 예시이고, 실제 계정 정보는 표시하지 않았습니다.
+            </p>
+
+            <div class="sg-step">
+              <div class="sg-step-head">
+                <span class="sg-no" aria-hidden="true">1</span>
+                <b>검색광고 API — 검색량 · 연관 키워드</b>
+                <span class="sg-host">searchad.naver.com</span>
+              </div>
+              <ol class="sg-steps">
+                <li><b>searchad.naver.com</b> 로그인 → 광고시스템</li>
+                <li>왼쪽 메뉴 <b>도구 › SA API 사용 관리</b></li>
+                <li>처음이면 <b>네이버 검색광고 API 서비스 신청</b> → 약관 동의</li>
+                <li><b>CUSTOMER_ID</b>(숫자) · <b>액세스라이선스</b> · <b>비밀키</b>(보기 → 복사) 순서로 복사</li>
+                <li>위 <b>① 검색광고 무료 키 3개</b> 칸에 그대로 붙여넣기</li>
+              </ol>
+              <figure class="sg-shot">
+                <a href="img/guide-searchad.png" target="_blank" rel="noopener">
+                  <img src="img/guide-searchad.png" width="1180" height="880" loading="lazy" decoding="async"
+                    alt="네이버 검색광고 SA API 사용 관리 화면에서 CUSTOMER_ID·액세스라이선스·비밀키를 복사하는 위치 안내" />
+                </a>
+                <figcaption>누르면 원본 크기로 열립니다 ↗</figcaption>
+              </figure>
+            </div>
+
+            <div class="sg-step">
+              <div class="sg-step-head">
+                <span class="sg-no" aria-hidden="true">2</span>
+                <b>검색 API — 문서수 · 상위 글</b>
+                <span class="sg-host">developers.naver.com</span>
+              </div>
+              <ol class="sg-steps">
+                <li><b>developers.naver.com/apps/#/register</b> 로그인</li>
+                <li><b>애플리케이션 이름</b> 아무 이름이나 입력</li>
+                <li><b>사용 API</b>에서 <b>검색</b> 선택</li>
+                <li><b>비로그인 오픈 API 서비스 환경</b> → <b>WEB 설정</b> → 웹 서비스 URL에 아무 주소(예: https://blog.naver.com)</li>
+                <li><b>등록하기</b> → <b>Client ID</b> · <b>Client Secret</b>(보기 → 복사)</li>
+                <li>위 <b>② 검색 API 무료 키 2개</b> 칸에 그대로 붙여넣기</li>
+              </ol>
+              <figure class="sg-shot">
+                <a href="img/guide-searchapi.png" target="_blank" rel="noopener">
+                  <img src="img/guide-searchapi.png" width="1180" height="1334" loading="lazy" decoding="async"
+                    alt="네이버 개발자센터 애플리케이션 등록 화면과 발급된 Client ID·Client Secret 위치 안내" />
+                </a>
+                <figcaption>누르면 원본 크기로 열립니다 ↗</figcaption>
+              </figure>
+            </div>
+
+            <p class="sg-note">
+              네이버 화면은 개편될 수 있어요. 메뉴 이름이 조금 달라도 <b>도구 › SA API 사용 관리</b>,
+              <b>Application › 애플리케이션 등록</b>에서 같은 값을 찾으면 됩니다. 발급에 드는 비용은 없습니다.
+            </p>
+          </div>
+        </details>
       </div>
     </details>
   </section>
@@ -791,7 +911,7 @@
   </section>
 
   <footer class="footer">
-    <p class="ft-line">블로그 키워드 검색 · 무료 도구 · <a href="https://jbhrg2015-tony.github.io/naver-blog-checker/" target="_blank" rel="noopener">블로그 체커</a></p>
+    <p class="ft-line">무제한 블로그 키워드 · 무료 도구 · <a href="https://jbhrg2015-tony.github.io/naver-blog-checker/" target="_blank" rel="noopener">블로그 체커</a></p>
     <p class="ft-line">이 사이트는 쿠팡 파트너스 활동의 일환으로, 구매가 발생하면 일정액의 수수료를 받습니다.</p>
     <p class="ft-line">네이버 C-Rank·블로그 지수는 비공개이며, 이 도구의 등급은 공개 신호로 계산한 추정치입니다.</p>
   </footer>
@@ -1675,6 +1795,23 @@
   var pickIndex = 0, pickTimer = null, pickPaused = false;
   var stage = $('pickStage'), dots = $('pickDots'), counter = $('pickCount'), banner = $('pickBanner');
 
+  /* 원가(was)가 확인된 상품만 할인율을 계산한다. 없으면 할인 표시 없음 */
+  function pickDiscount(s) {
+    if (!s || !s.was) return 0;
+    var num = function (v) { return Number(String(v).replace(/[^0-9]/g, '')); };
+    var was = num(s.was), now = num(s.price);
+    if (!was || !now || was <= now) return 0;
+    return Math.round((was - now) / was * 100);
+  }
+
+  function pickPriceHtml(s) {
+    var off = pickDiscount(s);
+    if (!off) return '<span class="pick-price">' + esc(s.price) + '</span>';
+    return '<span class="pick-price"><strong>' + esc(s.price) + '</strong>' +
+      '<span class="pick-off">' + off + '% 할인</span>' +
+      '<del>' + esc(s.was) + '</del></span>';
+  }
+
   function buildBanner() {
     if (!stage) return;
     stage.innerHTML = PICK_SLIDES.map(function (s, i) {
@@ -1684,7 +1821,7 @@
         '<div class="pick-body">' +
         '<span class="pick-name">' + esc(s.name) + '</span>' +
         '<span class="pick-desc">' + esc(s.desc) + '</span>' +
-        '<span class="pick-meta"><span class="pick-price">' + esc(s.price) + (s.was ? '<del>' + esc(s.was) + '</del>' : '') + '</span>' +
+        '<span class="pick-meta">' + pickPriceHtml(s) +
         '<a class="pick-cta" href="' + esc(s.href) + '" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 →</a></span>' +
         '</div></article>';
     }).join('');
