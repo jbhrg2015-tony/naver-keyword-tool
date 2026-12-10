@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jbhrg2015-tony.github.io/naver-keyword-tool/sitemap.xml
