@@ -366,13 +366,17 @@
     background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
     box-shadow:var(--shadow);
   }
-  .pick-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .pick-top{
+    display:flex; align-items:center; gap:8px;
+    padding-bottom:10px; margin-bottom:12px; border-bottom:1px solid var(--line-soft);
+  }
   .pick-kicker{
     font-size:10.5px; font-weight:800; letter-spacing:.6px;
     color:var(--sub); text-transform:uppercase;
   }
-  .pick-quip{ margin:0; font-size:13px; color:var(--ink-2); }
-  .pick-stage{ margin-top:10px; }
+  .pick-top .dots{ margin-left:auto; }
+  .pick-quip{ margin:12px 0 0; font-size:12.5px; line-height:1.6; color:var(--ink-2); }
+  .pick-stage{ margin-top:0; }
   .pick-slide{ display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:center; }
   .pick-thumb{
     width:96px; height:96px; border-radius:13px; overflow:hidden;
@@ -399,14 +403,13 @@
     font-size:12.5px; font-weight:800; text-decoration:none; white-space:nowrap;
   }
   .pick-cta:hover{ background:#d9f5e5; }
-  .pick-foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; }
   .dots{ display:flex; gap:6px; }
   .dot-btn{
     width:7px; height:7px; padding:0; border:0; border-radius:50%;
     background:#cfd6dd; cursor:pointer;
   }
   .dot-btn[aria-current="true"]{ background:var(--green); width:18px; border-radius:99px; }
-  .pick-note{ margin:8px 0 0; font-size:11.5px; color:var(--sub); line-height:1.55; }
+  .pick-note{ margin:10px 0 0; padding-top:10px; border-top:1px solid var(--line-soft); font-size:11.5px; color:var(--sub); line-height:1.6; }
   .pick-note b{ color:var(--ink-2); }
 
   /* ---------- 알림 ---------- */
@@ -714,7 +717,7 @@
           <div class="fields three">
             <label class="fld" for="adCustomer">
               <span>CUSTOMER_ID <em>숫자</em></span>
-              <input id="adCustomer" type="text" inputmode="numeric" spellcheck="false" placeholder="예: 2552369" />
+              <input id="adCustomer" type="text" inputmode="numeric" spellcheck="false" placeholder="예: 1234567" />
             </label>
             <label class="fld" for="adKey">
               <span>액세스 라이선스 <em>API Key</em></span>
@@ -808,20 +811,20 @@
   <!-- ============ 4. 쿠팡 파트너스 배너 ============ -->
   <aside class="pick" id="pickBanner" aria-roledescription="carousel" aria-label="쿠팡 파트너스 광고">
     <div class="pick-top">
-      <span class="pick-kicker">AD · 쿠팡 파트너스</span>
-      <p class="pick-quip">해당 사이트는 로그인·유료 구독 없이 무료로 운영됩니다. 사이트 유지에 작은 보탬이 되고 싶다면 아래 링크를 이용해 보세요.</p>
+      <span class="pick-kicker">AD</span>
+      <div class="dots" id="pickDots" aria-label="광고 상품 선택"></div>
+      <span class="chip" id="pickCount">1 / 5</span>
     </div>
 
     <div class="pick-stage" id="pickStage" aria-live="off">
       <!-- slides injected by JS -->
     </div>
 
-    <div class="pick-foot">
-      <div class="dots" id="pickDots" aria-label="광고 상품 선택"></div>
-      <span class="chip" id="pickCount">1 / 5</span>
-    </div>
+    <p class="pick-quip">
+      해당 사이트는 로그인·유료 구독 없이 무료로 운영됩니다. 사이트 유지에 작은 보탬이 되고 싶다면 위 링크를 이용해 보세요.
+    </p>
     <p class="pick-note">
-      이 사이트는 쿠팡 파트너스 활동의 일환으로, 구매가 발생하면 일정액의 수수료를 받습니다.
+      이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
       가격은 <b>2026-12-10 확인 기준</b>이며 쿠팡에서 바뀔 수 있습니다.
     </p>
   </aside>
