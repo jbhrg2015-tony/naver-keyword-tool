@@ -563,6 +563,46 @@
   .skeleton{ color:var(--sub); font-size:13px; padding:14px 0; }
   .empty-state{ padding:18px 0; color:var(--ink-2); font-size:13.5px; }
 
+  /* ---------- 벤치마크 · 내 블로그 순위 ---------- */
+  .bench-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); margin-top:0; }
+  .bench-grid .stat dd{ font-size:16px; }
+  .bench-grid .stat dd small{ display:block; margin:2px 0 0; }
+  .ratio-bar .recent{ background:var(--green); }
+  .ratio-bar .old{ background:#c9d2dc; }
+  .bench-note{ margin:10px 0 0; font-size:12px; color:var(--sub); line-height:1.6; }
+  .my-form{ display:flex; gap:8px; margin-top:2px; }
+  .my-input{
+    flex:1 1 auto; min-width:0; height:46px; padding:0 13px;
+    border:1.5px solid var(--line); border-radius:11px; background:#fbfcfd;
+    font-size:14.5px; color:var(--ink); outline:none; transition:border-color .15s, background .15s;
+  }
+  .my-input::placeholder{ color:var(--sub); }
+  .my-input:focus{ border-color:var(--green); background:#fff; box-shadow:0 0 0 3px rgba(3,199,90,.13); }
+  .my-btn{
+    flex:0 0 auto; height:46px; padding:0 17px; border:0; border-radius:11px;
+    background:var(--green); color:#fff; font-size:14px; font-weight:800; cursor:pointer;
+  }
+  .my-btn:hover{ background:var(--green-deep); }
+  .my-body{ margin-top:13px; }
+  .my-body > .empty-state{ padding:6px 0 2px; }
+  .my-rank{ display:flex; gap:12px; align-items:flex-start; }
+  .my-badge{
+    flex:0 0 auto; min-width:76px; padding:9px 10px; border-radius:13px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:var(--green-weak); color:var(--green-ink);
+    font-size:20px; font-weight:900; line-height:1.15; letter-spacing:-.4px;
+  }
+  .my-badge small{ margin-top:3px; font-size:10.5px; font-weight:800; letter-spacing:0; }
+  .my-badge.out{ background:var(--line-soft); color:var(--ink-2); }
+  .my-badge.out small{ color:var(--sub); }
+  .my-rank-body{ min-width:0; flex:1 1 auto; }
+  .my-meta{ margin:4px 0 0; font-size:12.5px; color:var(--sub); }
+  .my-hit{ display:flex; gap:10px; align-items:baseline; }
+  .my-hit + .my-hit{ margin-top:9px; padding-top:9px; border-top:1px solid var(--line-soft); }
+  .my-hit .my-rank-no{ flex:0 0 auto; min-width:36px; font-size:12.5px; font-weight:800; color:var(--green-ink); }
+  .my-hit .post-title{ font-size:13.5px; }
+  .my-hit .my-meta{ margin-top:2px; }
+
   /* 안내 / 푸터 */
   .info{ margin-top:16px; }
   .info h2{ font-size:15.5px; margin:0 0 8px; }
@@ -587,6 +627,10 @@
     .card{ padding:15px; }
     .stat-grid{ grid-template-columns:1fr 1fr; }
     .stat dd{ font-size:17px; }
+    .bench-grid{ grid-template-columns:1fr 1fr; }
+    .bench-grid .stat dd{ font-size:15px; }
+    .my-form{ flex-wrap:nowrap; }
+    .my-input{ font-size:16px; }
     .fields, .fields.three{ grid-template-columns:1fr; }
     .fields .fld.full{ grid-column:auto; }
     .get-keys, .smart-grid{ grid-template-columns:1fr; }
@@ -612,7 +656,7 @@
     .rank-table tbody tr{
       display:grid;
       grid-template-columns:24px minmax(0,1fr) auto;
-      grid-template-areas:"rank title badge" "rank meta badge";
+      grid-template-areas:"rank title badge" "rank meta badge" "rank stats badge";
       gap:2px 8px;
       padding:11px 10px;
       border-bottom:1px solid var(--line-soft);
@@ -623,6 +667,8 @@
     .rank-table .title-td{ grid-area:title; }
     .rank-table .blog-td{ grid-area:meta; font-size:11.5px; }
     .rank-table .date-td{ display:none; }
+    .rank-table .char-td{ grid-area:stats; font-size:11.5px; color:var(--sub); text-align:left; }
+    .rank-table .char-empty{ display:none; }
     .rank-table .badge-td{ grid-area:badge; align-self:start; }
     .rank-table .post-desc{ -webkit-line-clamp:2; }
     /* 화면 가이드 */
@@ -899,6 +945,29 @@
         <b>이웃 수·누적 방문자</b>, 이 키워드 상위 노출 횟수, 최근 발행일을 합산해 만든 참고 등급이라 실제 순위와 다를 수 있습니다.
       </p>
     </section>
+
+    <!-- 상위 10개 벤치마크 -->
+    <section class="card" id="benchCard" aria-labelledby="benchTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="benchTitle">상위 10개 벤치마크</h2>
+        <span class="chip" id="benchState">대기</span>
+      </div>
+      <div id="benchBody" class="skeleton">불러오는 중…</div>
+    </section>
+
+    <!-- 내 블로그 순위 -->
+    <section class="card" id="myCard" aria-labelledby="myTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="myTitle">내 블로그 순위 확인 <span class="chip">블로그탭 Top 100</span></h2>
+        <span class="chip" id="myState">대기</span>
+      </div>
+      <form class="my-form" id="myForm" autocomplete="off">
+        <label class="sr-only" for="myBlogInput">내 네이버 블로그 아이디 또는 주소</label>
+        <input class="my-input" id="myBlogInput" type="text" placeholder="내 블로그 아이디 또는 주소 (예: jbhrgr)" maxlength="120" enterkeyhint="search" />
+        <button class="my-btn" id="myBtn" type="submit">확인</button>
+      </form>
+      <div id="myBody" class="my-body"></div>
+    </section>
   </section>
 
   <!-- ============ 안내 ============ -->
@@ -953,6 +1022,10 @@
   var params = new URLSearchParams(location.search);
   var WORKER_URL = ((isLocal && params.get('worker')) || WORKER_DEFAULT).replace(/\/+$/, '');
   var KEY_STORE = 'bks.keys.v1';
+  var MY_STORE = 'bks.myblog.v1';   // 내 블로그 아이디(브라우저에만)
+  var BENCH_COUNT = 10;             // 벤치마크를 내는 상위 글 수
+  var BENCH_PARALLEL = 3;           // 본문 글자수를 동시에 읽는 글 수
+  var CHAR_TIMEOUT_MS = 7000;       // 글 하나를 기다리는 시간 (느린 블로그가 화면을 막지 않게)
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -968,10 +1041,13 @@
     modeChip: $('modeChip'), resultKw: $('resultKw'), resultMeta: $('resultMeta'),
     summaryBody: $('summaryBody'), summaryState: $('volumeState'),
     relatedBody: $('relatedBody'), relatedState: $('relatedState'),
-    rankBody: $('rankBody'), rankState: $('rankState'), rankCount: $('rankCount'), rankLegend: $('rankLegend')
+    rankBody: $('rankBody'), rankState: $('rankState'), rankCount: $('rankCount'), rankLegend: $('rankLegend'),
+    benchBody: $('benchBody'), benchState: $('benchState'),
+    myForm: $('myForm'), myInput: $('myBlogInput'), myBtn: $('myBtn'), myBody: $('myBody'), myState: $('myState')
   };
 
   var keys = { ad: null, search: null };
+  var savedMyId = loadMyId();
   var busy = false;
   var state = emptyState();
   var statCache = new Map();
@@ -981,6 +1057,7 @@
     return {
       keyword: '', sample: false, volume: null, docs: null, adRows: [],
       relatedDocs: {}, posts: [], stats: {}, adError: null, detailError: null,
+      chars: {}, bench: null, my: null, myId: savedMyId,
       sort: { key: 'volume', dir: -1 }, startedAt: 0
     };
   }
@@ -1011,6 +1088,15 @@
       if (o && o.ad && o.ad.customerId && o.ad.apiKey && o.ad.secretKey) keys.ad = o.ad;
       if (o && o.search && o.search.clientId && o.search.clientSecret) keys.search = o.search;
     } catch (e) { /* 저장된 값이 깨졌으면 무시 */ }
+  }
+  function loadMyId() {
+    try { return String(localStorage.getItem(MY_STORE) || '').trim().slice(0, 40); } catch (e) { return ''; }
+  }
+  function saveMyId(id) {
+    savedMyId = id;
+    try {
+      if (id) localStorage.setItem(MY_STORE, id); else localStorage.removeItem(MY_STORE);
+    } catch (e) { /* 사파리 프라이빗 등 */ }
   }
   function persistKeys() {
     try { localStorage.setItem(KEY_STORE, JSON.stringify(keys)); } catch (e) { /* 사파리 프라이빗 등 */ }
@@ -1228,11 +1314,18 @@
   });
 
   /* ---------------------------------------------------------- 서버 호출 */
-  function post(path, body) {
+  function post(path, body, timeoutMs) {
+    var ctrl = null, timer = null;
+    if (timeoutMs && typeof AbortController === 'function') {
+      ctrl = new AbortController();
+      timer = setTimeout(function () { ctrl.abort(); }, timeoutMs);
+    }
+    function clear() { if (timer) { clearTimeout(timer); timer = null; } }
     return fetch(WORKER_URL + path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
+      body: JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (res) {
       return res.json().catch(function () { return null; }).then(function (data) {
         if (!res.ok || !data || data.ok === false) {
@@ -1243,11 +1336,11 @@
         }
         return data;
       });
-    }, function () {
+    }, function (e) {
       var err = new Error('network');
-      err.code = 'network';
+      err.code = (e && e.name === 'AbortError') ? 'timeout' : 'network';
       throw err;
-    });
+    }).then(function (v) { clear(); return v; }, function (e) { clear(); throw e; });
   }
 
   var MESSAGES = {
@@ -1262,6 +1355,8 @@
     upstream_unreachable: '네이버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
     forbidden_origin: '이 주소에서는 조회 서버를 쓸 수 없어요.',
     not_found: '이 기능을 아직 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.',
+    bad_blog_id: '블로그 아이디를 확인해 주세요. 예: jbhrgr',
+    timeout: '시간이 너무 오래 걸려 이 글은 건너뛰었어요.',
     network: '조회 서버에 연결하지 못했어요. 인터넷 연결이나 워커 주소를 확인해 주세요.'
   };
   function msgFor(err) { return MESSAGES[err.code] || '조회 중 문제가 생겼어요. (' + (err.code || 'error') + ')'; }
@@ -1531,7 +1626,7 @@
 
   function renderRankRows(posts) {
     var html = '<div class="table-wrap"><table class="rank-table"><thead><tr>' +
-      '<th>순위</th><th>글 제목</th><th>블로그</th><th>발행일</th><th>지수(추정)</th>' +
+      '<th>순위</th><th>글 제목</th><th>블로그</th><th>발행일</th><th>글자수</th><th>지수(추정)</th>' +
       '</tr></thead><tbody>';
     posts.forEach(function (p) {
       var href = state.sample ? null : p.url;
@@ -1541,11 +1636,15 @@
       var blog = p.blogId
         ? '<a class="blog-link" href="https://blog.naver.com/' + esc(p.blogId) + '" target="_blank" rel="noopener noreferrer">' + esc(p.bloggerName || p.blogId) + '</a>'
         : '<span class="blog-link">' + esc(p.bloggerName || '—') + '</span>';
+      var charCell = p.rank <= BENCH_COUNT
+        ? '<td class="num char-td" data-char="' + p.rank + '">' + charCellHtml(p) + '</td>'
+        : '<td class="num char-td char-empty"><span class="muted">—</span></td>';
       html += '<tr>' +
         '<td class="rank-td">' + (p.rank || '') + '</td>' +
         '<td class="title-td">' + title + (p.description ? '<p class="post-desc">' + esc(p.description) + '</p>' : '') + '</td>' +
         '<td class="blog-td">' + blog + '</td>' +
         '<td class="date-cell date-td">' + esc(p.postDate || '—') + '</td>' +
+        charCell +
         '<td class="badge-td">' + badgeHtml(p) + '</td>' +
         '</tr>';
     });
@@ -1554,6 +1653,261 @@
     el.rankBody.innerHTML = html;
     el.rankCount.textContent = posts.length + '개';
     el.rankLegend.hidden = false;
+  }
+
+  /* ---------------------------------------------------------- 벤치마크 공통 */
+  function parseYmd(label) {
+    var m = String(label || '').match(/^(\d{4})[.\-](\d{2})[.\-](\d{2})/);
+    if (!m) return null;
+    var t = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+    return isNaN(t) ? null : t;
+  }
+  function ymdLabel(t) {
+    var d = new Date(t);
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate());
+  }
+  function agoLabel(t) {
+    var days = Math.max(0, Math.round((Date.now() - t) / 86400000));
+    if (days < 31) return days + '일 전';
+    var months = days / 30.44;
+    if (months < 24) return months.toFixed(1) + '개월 전';
+    return (days / 365.25).toFixed(1) + '년 전';
+  }
+  function postKey(p) { return p.url || ('rank' + p.rank); }
+  function chip(node, text, cls) { node.textContent = text; node.className = 'chip' + (cls ? ' ' + cls : ''); }
+
+  function charCellHtml(p) {
+    var c = state.chars[postKey(p)];
+    if (!c) return '<span class="muted">…</span>';
+    if (!c.ok) return '<span class="muted" title="' + esc(msgFor({ code: c.code })) + '">—</span>';
+    return num(c.chars) + '자';
+  }
+  function paintCharCell(p) {
+    var nodes = el.rankBody.querySelectorAll('[data-char="' + p.rank + '"]');
+    for (var i = 0; i < nodes.length; i += 1) nodes[i].innerHTML = charCellHtml(p);
+  }
+
+  /* ---------------------------------------------------------- 상위 10개 벤치마크 */
+  function benchData() {
+    var posts = state.posts.slice(0, BENCH_COUNT);
+    var dates = [], chars = [], images = [];
+    posts.forEach(function (p) {
+      var t = parseYmd(p.postDate);
+      if (t) dates.push(t);
+      var c = state.chars[postKey(p)];
+      if (c && c.ok) { chars.push(c.chars || 0); images.push(c.images || 0); }
+    });
+    var yearMs = 365.25 * 24 * 3600 * 1000;
+    var recent = dates.filter(function (t) { return (Date.now() - t) <= yearMs; }).length;
+    var sum = function (arr) { return arr.reduce(function (a, b) { return a + b; }, 0); };
+    var bench = state.bench || {};
+    return {
+      posts: posts.length,
+      dated: dates.length,
+      avgDate: dates.length ? Math.round(sum(dates) / dates.length) : null,
+      recent: recent,
+      recentPct: dates.length ? Math.round(recent / dates.length * 100) : 0,
+      avgChars: chars.length ? Math.round(sum(chars) / chars.length) : null,
+      avgImages: images.length ? (sum(images) / images.length) : null,
+      charCount: chars.length,
+      loading: !!bench.loading,
+      done: bench.done || 0,
+      total: bench.total || 0
+    };
+  }
+
+  function renderBench() {
+    if (!state.posts.length && !state.sample) {
+      el.benchBody.className = '';
+      if (!keys.search) {
+        el.benchBody.innerHTML = '<p class="empty-state">상위 10개 벤치마크는 <b>네이버 검색 API 키</b>가 있어야 계산됩니다. 키를 넣고 조회하면 상위 글의 평균 발행일·글자수를 보여 드려요.</p>';
+        chip(el.benchState, '키 필요', 'warn');
+      } else if (state.detailError) {
+        el.benchBody.innerHTML = '<p class="empty-state">상위 글을 불러오지 못해 벤치마크를 계산하지 못했어요.</p>';
+        chip(el.benchState, '키 필요', 'warn');
+      } else if (busy) {
+        el.benchBody.className = 'skeleton';
+        el.benchBody.textContent = '불러오는 중…';
+      } else {
+        el.benchBody.innerHTML = '<p class="empty-state">키워드를 조회하면 상위 10개 글의 평균 발행일·글자수가 나옵니다.</p>';
+      }
+      return;
+    }
+
+    var b = benchData();
+    var charCell;
+    if (b.avgChars != null) {
+      charCell = num(b.avgChars) + '<small>공백 제외 · ' + num(b.charCount) + '편 기준</small>';
+    } else if (b.loading) {
+      charCell = '<span class="mini">읽는 중 ' + num(b.done) + '/' + num(b.total) + '</span>';
+    } else {
+      charCell = '<span class="mini">—</span>';
+    }
+
+    var html = '<dl class="stat-grid bench-grid">' +
+      '<div class="stat"><dt>평균 발행일</dt><dd>' +
+        (b.avgDate ? esc(ymdLabel(b.avgDate)) + '<small>평균 ' + esc(agoLabel(b.avgDate)) + '</small>' : '<span class="mini">—</span>') +
+      '</dd></div>' +
+      '<div class="stat"><dt>최근 1년 이내</dt><dd>' +
+        (b.dated ? b.recentPct + '%<small>' + num(b.recent) + ' / ' + num(b.dated) + '편</small>' : '<span class="mini">—</span>') +
+      '</dd></div>' +
+      '<div class="stat"><dt>평균 글자수</dt><dd>' + charCell + '</dd></div>' +
+      '<div class="stat"><dt>평균 사진</dt><dd>' +
+        (b.avgImages != null ? b.avgImages.toFixed(1) + '<small>장 · ' + num(b.charCount) + '편 기준</small>' : '<span class="mini">—</span>') +
+      '</dd></div>' +
+      '</dl>';
+
+    if (b.dated) {
+      var pct = b.recentPct;
+      html += '<div class="ratio"><div class="ratio-head"><span>최근 1년 이내 ' + pct + '%</span><span>1년 이상 ' + (100 - pct) + '%</span></div>' +
+        '<div class="ratio-bar"><i class="recent" style="width:' + pct + '%"></i><i class="old" style="width:' + (100 - pct) + '%"></i></div></div>';
+    }
+
+    var notes = ['상위 ' + num(b.posts) + '편의 발행일과 본문 글자수(공백 제외)입니다.'];
+    if (b.loading) notes.push('글자수는 지금 읽는 중이에요 — 느린 글은 건너뜁니다.');
+    else if (b.charCount && b.charCount < b.posts) notes.push('읽지 못한 ' + num(b.posts - b.charCount) + '편은 평균에서 뺐습니다.');
+    else if (!b.charCount) notes.push('본문을 읽지 못해 글자수 평균은 비워 두었습니다.');
+    if (b.dated && b.recent * 2 < b.dated) notes.push('1년 이상 된 글이 많아 최신성으로 이길 여지가 있는 키워드예요.');
+    if (state.sample) notes.push('샘플 데이터로 계산한 예시입니다.');
+
+    html += '<p class="bench-note">' + notes.join(' ') + '</p>';
+    el.benchBody.className = '';
+    el.benchBody.innerHTML = html;
+    chip(el.benchState, state.sample ? '샘플' : (b.loading ? '읽는 중 ' + num(b.done) + '/' + num(b.total) : '실시간'),
+      state.sample || !b.loading ? 'ok' : 'warn');
+  }
+
+  function loadBenchChars(token) {
+    var posts = state.posts.slice(0, BENCH_COUNT).filter(function (p) { return !!p.url; });
+    if (!posts.length) { renderBench(); return; }
+    state.bench = { total: posts.length, done: 0, ok: 0, loading: true };
+    renderBench();
+
+    var index = 0, active = 0;
+    function next() {
+      while (active < BENCH_PARALLEL && index < posts.length) {
+        (function (p) {
+          active += 1;
+          var key = postKey(p);
+          post('/fetch-post', { url: p.url }, CHAR_TIMEOUT_MS).then(function (d) {
+            if (token !== searchToken) return;
+            state.chars[key] = { ok: true, chars: Number(d.chars) || 0, images: Number(d.images) || 0 };
+          }, function (e) {
+            if (token !== searchToken) return;
+            state.chars[key] = { ok: false, code: (e && e.code) || 'error' };
+          }).then(function () {
+            if (token !== searchToken) return;
+            active -= 1;
+            state.bench.done += 1;
+            if (state.chars[key] && state.chars[key].ok) state.bench.ok += 1;
+            if (state.bench.done >= state.bench.total) state.bench.loading = false;
+            paintCharCell(p);
+            renderBench();
+            setTimeout(next, 80);
+          });
+        })(posts[index]);
+        index += 1;
+      }
+    }
+    next();
+  }
+
+  /* ---------------------------------------------------------- 내 블로그 순위 */
+  function parseBlogId(raw) {
+    var s = String(raw || '').trim().replace(/^@/, '');
+    if (!s) return '';
+    s = s.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
+    var m = s.match(/^(?:m\.)?blog\.naver\.com\/([A-Za-z0-9._-]{2,40})/i);
+    if (m) return m[1];
+    m = s.match(/[?&]blogId=([A-Za-z0-9._-]{2,40})/i);
+    if (m) return m[1];
+    m = s.match(/^([A-Za-z0-9._-]{2,40})\.blog\.naver\.com/i);
+    if (m) return m[1];
+    if (/^[A-Za-z0-9._-]{2,40}$/.test(s)) return s;
+    return '';
+  }
+
+  function myRankHtml(d, isSample) {
+    var matched = d.matched || [];
+    var html = '';
+    if (matched.length) {
+      var top = matched[0];
+      html += '<div class="my-rank">' +
+        '<span class="my-badge">' + esc(top.rank) + '위<small>' + esc(d.checked) + '위 중</small></span>' +
+        '<div class="my-rank-body">' +
+          (top.url ? '<a class="post-title" href="' + esc(top.url) + '" target="_blank" rel="noopener noreferrer">' + esc(top.title) + '</a>' : '<span class="post-title">' + esc(top.title) + '</span>') +
+          '<p class="my-meta">' + esc(top.postDate || '—') + ' 발행 · ' + esc(top.bloggerName || d.blogId) + '</p>' +
+          (matched.length > 1 ? '<p class="my-meta">이 키워드 상위 ' + esc(d.checked) + '위 안에 내 글 ' + matched.length + '편 (최고 ' + esc(top.rank) + '위)</p>' : '') +
+        '</div></div>';
+    } else {
+      var label = d.checked >= 100 ? '100위 밖' : (d.checked ? esc(d.checked) + '위 밖' : '결과 없음');
+      html += '<div class="my-rank">' +
+        '<span class="my-badge out">' + label + '<small>상위 노출 전</small></span>' +
+        '<div class="my-rank-body"><p class="my-meta" style="margin-top:0">' +
+          (d.checked >= 100
+            ? '이 키워드 블로그탭 상위 100위 안에 <b>' + esc(d.blogId) + '</b> 글이 없습니다.'
+            : (d.checked
+              ? '이 키워드 블로그 검색 결과 ' + esc(d.checked) + '건 안에 <b>' + esc(d.blogId) + '</b> 글이 없습니다.'
+              : '이 키워드로는 블로그 검색 결과가 없습니다.')) +
+        '</p></div></div>';
+    }
+    html += '<p class="bench-note">네이버 검색 API 정확도순 기준이라 블로그탭 화면 순서와 1~2칸 차이가 날 수 있어요.' +
+      (isSample ? ' 샘플 화면입니다.' : '') + '</p>';
+    return html;
+  }
+
+  function renderMy() {
+    if (state.sample) {
+      el.myBody.innerHTML = myRankHtml({
+        blogId: 'sample_review', checked: 100,
+        matched: [{ rank: 2, title: '유기농 레몬즙 스틱 2주 먹어본 기록', url: '', postDate: '2026.12.08', bloggerName: '샘플리뷰로그' }]
+      }, true);
+      chip(el.myState, '샘플', 'ok');
+      return;
+    }
+    if (!keys.search) {
+      el.myBody.innerHTML = '<p class="empty-state">내 블로그 순위는 <b>네이버 검색 API 키</b>(②)로 확인해요. 키를 넣으면 이 키워드 블로그탭 상위 100위 안에서 내 글을 찾아 순위를 보여 드립니다.</p>';
+      chip(el.myState, '키 필요', 'warn');
+      return;
+    }
+    var st = state.my;
+    if (!st) {
+      el.myBody.innerHTML = '<p class="empty-state">내 블로그 아이디를 넣고 <b>확인</b>을 누르면 이 키워드에서 몇 위인지 확인합니다. 한 번 넣으면 이 브라우저에 기억해 두고, 다음 조회부터는 자동으로 확인해요.</p>';
+      chip(el.myState, '대기', '');
+      return;
+    }
+    if (st.error) {
+      el.myBody.innerHTML = '<p class="empty-state">' + esc(msgFor({ code: st.error })) + '</p>';
+      chip(el.myState, '오류', 'warn');
+      return;
+    }
+    if (st.loading) {
+      el.myBody.innerHTML = '<p class="empty-state">블로그탭 상위 100위를 확인하는 중…</p>';
+      chip(el.myState, '확인 중', 'warn');
+      return;
+    }
+    var d = st.data || {};
+    el.myBody.innerHTML = myRankHtml(d, false);
+    chip(el.myState, (d.matched && d.matched.length) ? '노출 중' : '순위 밖', (d.matched && d.matched.length) ? 'ok' : 'warn');
+    el.myInput.value = d.blogId || el.myInput.value;
+  }
+
+  function runMyRank(id, token) {
+    if (!keys.search) { renderMy(); return; }
+    state.my = { loading: true, id: id };
+    renderMy();
+    post('/blog-rank', {
+      keyword: state.keyword, blogId: id,
+      searchClientId: keys.search.clientId, searchClientSecret: keys.search.clientSecret
+    }).then(function (d) {
+      if (token !== searchToken) return;
+      state.my = { data: d, id: id };
+      renderMy();
+    }, function (e) {
+      if (token !== searchToken) return;
+      state.my = { error: (e && e.code) || 'error', id: id };
+      renderMy();
+    });
   }
 
   /* ---------------------------------------------------------- 블로그 신호 */
@@ -1608,9 +1962,14 @@
     el.rankBody.textContent = '불러오는 중…';
     el.rankLegend.hidden = true;
     el.rankCount.textContent = '0개';
+    el.benchBody.className = 'skeleton';
+    el.benchBody.textContent = '불러오는 중…';
+    el.myBody.innerHTML = '';
     el.summaryState.textContent = '대기'; el.summaryState.className = 'chip';
     el.relatedState.textContent = '대기'; el.relatedState.className = 'chip';
     el.rankState.textContent = '대기'; el.rankState.className = 'chip';
+    el.benchState.textContent = '대기'; el.benchState.className = 'chip';
+    el.myState.textContent = '대기'; el.myState.className = 'chip';
   }
 
   function setBusy(b) {
@@ -1639,6 +1998,7 @@
     setBusy(true);
     if (!keys.search) renderRanking();
     if (!keys.ad) renderRelated();
+    if (!keys.search) { renderBench(); renderMy(); }
 
     var jobs = [];
     if (keys.search) jobs.push(fetchDetail(kw, token));
@@ -1693,11 +2053,15 @@
       renderSummary();
       renderRanking();
       loadBlogSignals();
+      loadBenchChars(token);
+      if (state.myId) runMyRank(state.myId, token); else renderMy();
     }, function (e) {
       if (token !== searchToken) return;
       state.detailError = e.code;
       renderSummary();
       renderRanking();
+      renderBench();
+      renderMy();
       notice('warn', msgFor(e) + ' 순위·문서수 없이 나머지만 보여드립니다.');
     });
   }
@@ -1742,20 +2106,23 @@
     related.forEach(function (r) { docsMap[normKw(r[0])] = r[2]; });
 
     var posts = [
-      ['레몬즙 효능 3가지, 공복에 마셔도 될까', '샘플건강노트', 'sample_health', '2026.12.09', ['최적2', 'opt2']],
-      ['유기농 레몬즙 스틱 2주 먹어본 기록', '샘플리뷰로그', 'sample_review', '2026.12.08', ['준최1', 'jun1']],
-      ['레몬수와 레몬즙, 뭐가 다른지 정리해봄', '샘플주방', 'sample_kitchen', '2026.12.07', ['준최3', 'jun3']],
-      ['레몬즙 부작용, 치아 이야기는 사실일까', '샘플생활정보', 'sample_life', '2026.12.05', ['일반', 'gen']],
-      ['레몬즙 고를 때 보는 기준 5가지', '샘플푸드', 'sample_food', '2026.12.03', ['준최2', 'jun2']],
-      ['아침 루틴에 레몬즙 넣고 달라진 점', '샘플데일리', 'sample_daily', '2026.12.02', ['일반', 'gen']],
-      ['레몬즙 디톡스, 기대만큼일까', '샘플건강체크', 'sample_check', '2026.11.29', ['준최3', 'jun3']],
-      ['레몬즙 스틱 vs 원액, 보관까지 비교', '샘플살림', 'sample_home', '2026.11.27', ['일반', 'gen']],
-      ['레몬물 만드는 법과 마시는 순서', '샘플레시피', 'sample_recipe', '2026.11.25', ['준최1', 'jun1']],
-      ['레몬즙 하루 한 포, 3주 후기', '샘플후기', 'sample_log', '2026.11.22', ['일반', 'gen']],
-      ['다이어트 중 레몬즙, 언제 마시면 좋을까', '샘플다이어트', 'sample_diet', '2026.11.20', ['준최2', 'jun2']],
-      ['레몬즙 보관, 냉장 vs 냉동', '샘플주부노트', 'sample_note', '2026.11.18', ['일반', 'gen']]
+      ['레몬즙 효능 3가지, 공복에 마셔도 될까', '샘플건강노트', 'sample_health', '2026.12.09', ['최적2', 'opt2'], 1840, 6],
+      ['유기농 레몬즙 스틱 2주 먹어본 기록', '샘플리뷰로그', 'sample_review', '2026.12.08', ['준최1', 'jun1'], 2210, 8],
+      ['레몬수와 레몬즙, 뭐가 다른지 정리해봄', '샘플주방', 'sample_kitchen', '2026.12.07', ['준최3', 'jun3'], 1520, 4],
+      ['레몬즙 부작용, 치아 이야기는 사실일까', '샘플생활정보', 'sample_life', '2026.12.05', ['일반', 'gen'], 980, 2],
+      ['레몬즙 고를 때 보는 기준 5가지', '샘플푸드', 'sample_food', '2026.12.03', ['준최2', 'jun2'], 2650, 9],
+      ['아침 루틴에 레몬즙 넣고 달라진 점', '샘플데일리', 'sample_daily', '2026.12.02', ['일반', 'gen'], 1740, 5],
+      ['레몬즙 디톡스, 기대만큼일까', '샘플건강체크', 'sample_check', '2026.11.29', ['준최3', 'jun3'], 1310, 3],
+      ['레몬즙 스틱 vs 원액, 보관까지 비교', '샘플살림', 'sample_home', '2025.08.27', ['일반', 'gen'], 2080, 7],
+      ['레몬물 만드는 법과 마시는 순서', '샘플레시피', 'sample_recipe', '2025.05.25', ['준최1', 'jun1'], 890, 1],
+      ['레몬즙 하루 한 포, 3주 후기', '샘플후기', 'sample_log', '2025.02.22', ['일반', 'gen'], 3120, 11],
+      ['다이어트 중 레몬즙, 언제 마시면 좋을까', '샘플다이어트', 'sample_diet', '2024.11.20', ['준최2', 'jun2'], 1460, 4],
+      ['레몬즙 보관, 냉장 vs 냉동', '샘플주부노트', 'sample_note', '2025.01.18', ['일반', 'gen'], 1180, 2]
     ].map(function (p, i) {
-      return { rank: i + 1, title: p[0], bloggerName: p[1], blogId: p[2], postDate: p[3], sampleLevel: p[4], url: '', description: '' };
+      return {
+        rank: i + 1, title: p[0], bloggerName: p[1], blogId: p[2], postDate: p[3],
+        sampleLevel: p[4], chars: p[5], images: p[6], url: '', description: ''
+      };
     });
 
     return {
@@ -1777,6 +2144,9 @@
     state.volume = SAMPLE.volume;
     state.docs = SAMPLE.docs;
     state.posts = SAMPLE.posts;
+    state.posts.forEach(function (p) {
+      if (p.chars) state.chars['rank' + p.rank] = { ok: true, chars: p.chars, images: p.images };
+    });
     el.input.value = SAMPLE.keyword;
 
     showResultsShell();
@@ -1784,6 +2154,8 @@
     renderSummary();
     renderRelated();
     renderRanking();
+    renderBench();
+    renderMy();
     notice('info', '<strong>샘플 데이터입니다.</strong> 실제 네이버 조회 결과가 아니에요. 키를 넣고 조회하면 진짜 숫자로 바뀝니다.',
       [{ act: 'keys', label: '키 넣는 방법 보기' }]);
     el.results.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -1928,6 +2300,32 @@
     runSearch(b.getAttribute('data-kw'));
   });
 
+  el.myForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (state.sample) {
+      notice('info', '샘플 모드입니다. 실제 확인은 네이버 검색 API 키를 넣고 키워드를 조회한 뒤 해 주세요.', [{ act: 'keys', label: '키 넣기' }]);
+      return;
+    }
+    if (!keys.search) {
+      el.byokDetails.open = true;
+      notice('warn', '내 블로그 순위는 <strong>네이버 검색 API 키</strong>(②)가 필요해요. 검색 API Client ID·Secret 두 개를 넣어 주세요.', [{ act: 'keys', label: '키 넣는 방법 보기' }]);
+      return;
+    }
+    var id = parseBlogId(el.myInput.value);
+    if (!id) {
+      notice('warn', '블로그 아이디나 주소를 다시 확인해 주세요. 예: <strong>jbhrgr</strong> · https://blog.naver.com/jbhrgr');
+      return;
+    }
+    saveMyId(id);
+    state.myId = id;
+    el.myInput.value = id;
+    if (!state.keyword || busy) {
+      notice('info', '키워드를 먼저 조회하면 그 키워드에서 내 순위를 확인해 드려요. 블로그 아이디는 저장해 두었습니다.');
+      return;
+    }
+    runMyRank(id, searchToken);
+  });
+
   el.relatedBody.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-sort]');
     if (!b) return;
@@ -1940,6 +2338,7 @@
   /* ---------------------------------------------------------- 시작 */
   loadKeys();
   fillKeyInputs();
+  el.myInput.value = savedMyId;
   updateKeyChip();
   buildBanner();
   startBanner();
