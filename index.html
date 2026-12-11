@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="무제한 블로그 키워드 — 네이버 검색량·포화도·상위 블로그" />
 <meta name="twitter:description" content="네이버 키워드 검색량·포화도·상위 블로그를 한 화면에서. 본인 무료 키로 하루 25,000회까지, 무료." />
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2303c75a'/%3E%3Ccircle cx='28' cy='28' r='11' fill='none' stroke='white' stroke-width='6'/%3E%3Cpath d='M36 36l10 10' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%2303c75a'/%3E%3Cstop offset='1' stop-color='%2300a84c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath transform='scale(2.6667)' d='M12 12C9.3 8 2.4 8 2.4 12s6.9 4 9.6 0 9.6-4 9.6 0-6.9 4-9.6 0z' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -128,8 +128,25 @@
     line-height:1.2;
     letter-spacing:-.9px;
     font-weight:800;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    flex-wrap:wrap;
   }
+  .site-name .site-title{ min-width:0; }
   .site-name .dot{ color:var(--green); }
+  /* 무한대(∞) 로고 뱃지 */
+  .site-logo{
+    flex:0 0 auto;
+    display:grid;
+    place-items:center;
+    width:40px;
+    height:40px;
+    border-radius:13px;
+    background:linear-gradient(150deg,#0bd06a 0%,#03c75a 45%,#00a84c 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 7px 16px -9px rgba(3,199,90,.85);
+  }
+  .site-logo svg{ display:block; width:72%; height:auto; }
   .site-tag{ margin:8px 0 0; color:var(--ink-2); font-size:15px; }
   .site-nav{ margin-top:10px; font-size:13.5px; color:var(--sub); }
   .site-nav a{ color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--line); }
@@ -557,7 +574,8 @@
     .wrap{ padding:0 14px; }
     body{ font-size:15px; }
     .site-head{ padding:26px 0 14px; }
-    .site-name{ font-size:25px; }
+    .site-name{ font-size:25px; gap:9px; }
+    .site-logo{ width:36px; height:36px; border-radius:12px; }
     .search{ padding:14px; }
     .kw-form{ flex-wrap:nowrap; }
     .kw-input{ height:50px; font-size:16px; padding:0 14px; }
@@ -626,7 +644,7 @@
 
   <!-- ============ 1. 사이트 이름 ============ -->
   <header class="site-head">
-    <h1 class="site-name">무제한 블로그 키워드<span class="dot">.</span></h1>
+    <h1 class="site-name"><span class="site-title">무제한 블로그 키워드<span class="dot">.</span></span><span class="site-logo" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 12C9.3 8 2.4 8 2.4 12s6.9 4 9.6 0 9.6-4 9.6 0-6.9 4-9.6 0z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
     <p class="site-tag">키워드 하나로 검색량·포화도·상위 블로그까지. 본인 네이버 무료 키로 하루 25,000회까지 무료 조회합니다.</p>
     <p class="site-nav">글 점검은 <a href="https://jbhrg2015-tony.github.io/naver-blog-checker/" target="_blank" rel="noopener">블로그 체커</a>에서 ↗</p>
   </header>
