@@ -8,7 +8,7 @@
 <meta name="google-site-verification" content="BpVS61eBsFNIaeyGvaJOopXZM0U2sKeZeavMwpxCZ5I" />
 
 <title>무제한 블로그 키워드 — 네이버 검색량·포화도·상위 블로그 무료 조회</title>
-<meta name="description" content="키워드 하나로 네이버 월간 검색량(PC·모바일), 총 블로그 문서수, 포화도, 연관 키워드, 상위 15개 블로그 글과 추정 블로그 지수까지. 본인 네이버 무료 키로 하루 25,000회까지 무료 조회. 설치 없음, 키는 서버에 저장하지 않습니다." />
+<meta name="description" content="키워드 하나로 네이버 월간 검색량(PC·모바일), 총 블로그 문서수, 포화도, 상위 글 최신성, 연관 키워드, 상위 15개 블로그 글과 추정 블로그 지수까지. 본인 네이버 무료 키로 하루 25,000회까지 무료 조회. 설치 없음, 키는 서버에 저장하지 않습니다." />
 <meta name="robots" content="index,follow" />
 <meta name="author" content="무제한 블로그 키워드" />
 <link rel="canonical" href="https://jbhrg2015-tony.github.io/naver-keyword-tool/" />
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="무제한 블로그 키워드" />
 <meta property="og:title" content="무제한 블로그 키워드 — 네이버 검색량·포화도·상위 블로그" />
-<meta property="og:description" content="키워드 하나로 월간 검색량, 총 문서수, 포화도, 연관 키워드, 상위 15개 글과 추정 블로그 지수까지. 본인 네이버 무료 키로 하루 25,000회까지 무료 조회." />
+<meta property="og:description" content="키워드 하나로 월간 검색량, 총 문서수, 포화도, 상위 글 최신성, 연관 키워드, 상위 15개 글과 추정 블로그 지수까지. 본인 네이버 무료 키로 하루 25,000회까지 무료 조회." />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://jbhrg2015-tony.github.io/naver-keyword-tool/" />
 <meta name="twitter:card" content="summary" />
@@ -494,6 +494,7 @@
   .stat.pc dd{ color:#2b6cb0; }
   .stat.mo dd{ color:var(--green-ink); }
   .stat .mini{ font-size:11.5px; color:var(--sub); font-weight:600; }
+  .stat dd small.fresh-sub{ display:block; margin:1px 0 0; font-size:11.5px; font-weight:700; color:var(--sub); }
   .ratio{ margin-top:14px; }
   .ratio-head{ display:flex; justify-content:space-between; font-size:12px; color:var(--ink-2); font-weight:700; }
   .ratio-bar{ display:flex; height:10px; border-radius:99px; overflow:hidden; margin-top:6px; background:var(--line-soft); }
@@ -531,6 +532,16 @@
   .comp.high{ color:var(--red-ink); }
   .muted{ color:var(--sub); }
   .sat-cell{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+  /* 상위 글 최신성 — 이번 주 글이 많으면 초록, 1년 넘은 글 위주면 회색 */
+  .related-table{ min-width:680px; }
+  .fresh-cell{ white-space:nowrap; }
+  .fresh{ font-size:12.5px; font-weight:800; letter-spacing:-.1px; }
+  .fresh.fresh-new{ color:var(--green-ink); }
+  .fresh.fresh-mid{ color:var(--amber-ink); }
+  .fresh.fresh-old{ color:var(--sub); }
+  .stat dd.fresh-dd{ font-size:15.5px; line-height:1.35; }
+  .stat dd.fresh-dd .fresh{ font-size:15.5px; }
+  .stat-grid.summary-grid .stat:last-child{ grid-column:1 / -1; }
 
   /* 순위 */
   .rank-table{ min-width:680px; }
@@ -988,6 +999,16 @@
       </p>
     </details>
     <details>
+      <summary>상위 글 최신성은 어떻게 보나요?</summary>
+      <p>
+        키워드로 검색했을 때 나오는 <b>상위 10개 글의 발행일</b>만 모아 평균을 낸 값입니다.
+        <b>평균 14일 전 · 이번주 3개</b>라면 최근 2주 안에 글이 올라왔고 그중 3개가 이번 주(7일 안) 글이라는 뜻이라,
+        지금도 사람들이 계속 쓰는 키워드입니다. 반대로 <b>평균 2.4년 전</b>처럼 나오면 오래된 글이 상위를 차지하고 있다는 뜻이라,
+        새 글을 써도 묻히기 쉬운 키워드예요. <b>초록</b>은 최근 글 위주, <b>회색</b>은 1년 넘은 글이 절반 이상일 때입니다.
+        열 제목을 누르면 최신 글 위주 키워드부터 볼 수 있습니다.
+      </p>
+    </details>
+    <details>
       <summary>왜 API 키가 필요한가요?</summary>
       <p>
         네이버 검색광고 API는 브라우저에서 직접 호출하면 CORS와 서명 때문에 막히고, 검색 API도 키가 필요합니다.
@@ -1056,7 +1077,7 @@
   function emptyState() {
     return {
       keyword: '', sample: false, volume: null, docs: null, adRows: [],
-      relatedDocs: {}, posts: [], stats: {}, adError: null, detailError: null,
+      relatedDocs: {}, relatedFresh: {}, posts: [], stats: {}, adError: null, detailError: null,
       chars: {}, bench: null, my: null, myId: savedMyId,
       sort: { key: 'volume', dir: -1 }, startedAt: 0
     };
@@ -1385,6 +1406,65 @@
     return 'mid';
   }
 
+  /* ---------------------------------------------------- 상위 글 최신성 */
+  // 네이버 검색 API 는 글마다 발행일(postdate)을 함께 준다. 그 날짜만 모아
+  // "이번 주에 올라온 글이 많은지 vs 몇 년 전 글만 있는지"를 한 줄로 보여 준다.
+  var DAY_MS = 24 * 60 * 60 * 1000;
+  function dateMs(label) {
+    var m = String(label || '').match(/^(\d{4})[.\-\/](\d{2})[.\-\/](\d{2})/);
+    if (!m) return null;
+    var t = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+    return isNaN(t) ? null : t;
+  }
+  function daysAgoLabel(n) {
+    var d = new Date(Date.now() - Number(n || 0) * DAY_MS);
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate());
+  }
+  function ageText(days) {
+    if (days < 1) return '오늘';
+    if (days < 30) return Math.round(days) + '일 전';
+    if (days < 365) return Math.round(days / 30) + '개월 전';
+    var y = days / 365;
+    var s = y < 10 ? y.toFixed(1) : String(Math.round(y));
+    if (/\.0$/.test(s)) s = String(Math.round(y));
+    return s + '년 전';
+  }
+  function freshStats(dates) {
+    var now = Date.now();
+    var ages = [];
+    (dates || []).forEach(function (d) {
+      var t = typeof d === 'number' ? d : dateMs(d);
+      if (t == null) return;
+      var a = (now - t) / DAY_MS;
+      ages.push(a < 0 ? 0 : a);
+    });
+    if (!ages.length) return null;
+    var sum = 0, recent7 = 0, oldYear = 0;
+    ages.forEach(function (a) {
+      sum += a;
+      if (a <= 7) recent7 += 1;
+      if (a >= 365) oldYear += 1;
+    });
+    var avg = sum / ages.length;
+    var oldShare = oldYear / ages.length;
+    var tone = 'mid';
+    if (oldShare >= 0.5) tone = 'old';
+    else if (avg <= 30 || (recent7 >= 3 && oldShare < 0.3)) tone = 'new';
+    var main = avg < 1 ? '오늘' : '평균 ' + ageText(avg);
+    var sub = recent7 > 0 ? '이번주 ' + recent7 + '개' : (oldYear > 0 ? '1년+ ' + oldYear + '개' : '');
+    return {
+      n: ages.length, avg: avg, recent7: recent7, oldYear: oldYear, tone: tone,
+      main: main, sub: sub,
+      text: main + (sub ? ' · ' + sub : ''),
+      tip: '상위 ' + ages.length + '개 글 평균 ' + ageText(avg) +
+        ' · 이번 주(7일 안) ' + recent7 + '개 · 1년 넘은 글 ' + oldYear + '개'
+    };
+  }
+  function freshSpan(f, extraClass) {
+    if (!f) return '<span class="muted">—</span>';
+    return '<span class="fresh fresh-' + f.tone + (extraClass ? ' ' + extraClass : '') + '" title="' + esc(f.tip) + '">' + esc(f.text) + '</span>';
+  }
+
   /* ---------------------------------------------------------- 요약 렌더 */
   function renderSummary() {
     var kw = state.keyword;
@@ -1413,14 +1493,20 @@
     var moCell = vol ? num(vol.monthlyMobileQcCnt) + '<small>회</small>' : '<span class="mini">—</span>';
     var docCell = docs ? num(docs) + '<small>개</small>' : '<span class="mini">키 필요</span>';
     var satCell = ev ? ev.sat.toFixed(2) + '<small>개/회</small>' : '<span class="mini">—</span>';
+    var mainFresh = freshStats(state.posts.slice(0, 10).map(function (p) { return p.postDate; }));
+    var freshCell = mainFresh
+      ? '<span class="fresh fresh-' + mainFresh.tone + '" title="' + esc(mainFresh.tip) + '">' + esc(mainFresh.main) + '</span>' +
+        (mainFresh.sub ? '<small class="fresh-sub">' + esc(mainFresh.sub) + '</small>' : '')
+      : (state.posts.length ? '<span class="muted">—</span>' : '<span class="mini">키 필요</span>');
     var compCell = vol && vol.compIdx ? '<span class="comp ' + compClass(vol.compIdx) + '">' + esc(vol.compIdx) + '</span>' : '<span class="mini">—</span>';
 
-    html += '<dl class="stat-grid">' +
+    html += '<dl class="stat-grid summary-grid">' +
       '<div class="stat"><dt>월간 검색량 (PC+모바일)</dt><dd>' + totalCell + '</dd></div>' +
       '<div class="stat pc"><dt>월간 PC</dt><dd>' + pcCell + '</dd></div>' +
       '<div class="stat mo"><dt>월간 모바일</dt><dd>' + moCell + '</dd></div>' +
       '<div class="stat"><dt>총 블로그 문서수</dt><dd>' + docCell + '</dd></div>' +
       '<div class="stat"><dt>포화도 (문서 ÷ 검색량)</dt><dd>' + satCell + '</dd></div>' +
+      '<div class="stat"><dt>상위 글 최신성</dt><dd class="fresh-dd">' + freshCell + '</dd></div>' +
       '<div class="stat"><dt>경쟁 정도</dt><dd>' + compCell + '</dd></div>' +
       '</dl>';
 
@@ -1436,6 +1522,15 @@
       html += '<p class="note">포화도 ' + ev.sat.toFixed(3) + ' — 검색 100번당 글이 ' + (ev.sat * 100).toFixed(1) + '개 쌓여 있는 셈입니다. ' +
         '점수 ' + ev.score + '/8 (검색량 ' + (ev.score - (ev.sat <= 0.05 ? 4 : ev.sat <= 0.15 ? 3 : ev.sat <= 0.5 ? 2 : ev.sat <= 2 ? 1 : 0)) + '점 + 포화도 ' +
         (ev.sat <= 0.05 ? 4 : ev.sat <= 0.15 ? 3 : ev.sat <= 0.5 ? 2 : ev.sat <= 2 ? 1 : 0) + '점)</p>';
+    }
+
+    if (mainFresh) {
+      html += '<p class="note">' + esc('위 ' + mainFresh.n + '개 글을 보면 이번 주(7일 안)에 ' + mainFresh.recent7 + '개, 1년 넘은 글이 ' + mainFresh.oldYear + '개예요. ') +
+        (mainFresh.tone === 'new'
+          ? '최근 글 위주라 지금도 사람들이 계속 쓰는 키워드예요.'
+          : mainFresh.tone === 'old'
+            ? '오래된 글 위주라 상위가 이미 굳어진 키워드일 수 있어요.'
+            : '최근 글과 오래된 글이 섞여 있어요.') + '</p>';
     }
 
     el.summaryBody.className = '';
@@ -1459,6 +1554,14 @@
     return null;
   }
 
+  function freshFor(kw) {
+    var dates = state.sample
+      ? (SAMPLE.relatedFresh[normKw(kw)] || null)
+      : (state.relatedFresh ? state.relatedFresh[kw] : null);
+    if (!dates) return null;
+    return freshStats(dates);
+  }
+
   function sortRows(rows) {
     var key = state.sort.key, dir = state.sort.dir;
     var copy = rows.slice();
@@ -1473,6 +1576,10 @@
         var ad = docsFor(a.relKeyword), bd = docsFor(b.relKeyword);
         av = ad != null && a.monthlyTotal ? ad / a.monthlyTotal : -1;
         bv = bd != null && b.monthlyTotal ? bd / b.monthlyTotal : -1;
+      } else if (key === 'fresh') {
+        var af = freshFor(a.relKeyword), bf = freshFor(b.relKeyword);
+        av = af ? af.avg : 99999;   // 최신순 정렬에서 자료 없는 줄은 맨 뒤로
+        bv = bf ? bf.avg : 99999;
       } else if (key === 'comp') {
         var rank = { '낮음': 1, '중간': 2, '높음': 3 };
         av = rank[a.compIdx] || 2; bv = rank[b.compIdx] || 2;
@@ -1512,12 +1619,13 @@
     var list = sortRows(rows);
     var hasDocs = list.some(function (r) { return docsFor(r.relKeyword) != null; });
 
-    var html = '<p class="scroll-hint">옆으로 넘기면 문서수·포화도까지 보여요 →</p>' +
-      '<div class="table-wrap"><table><thead><tr>' +
+    var html = '<p class="scroll-hint">옆으로 넘기면 문서수·포화도·상위 글 최신성까지 보여요 →</p>' +
+      '<div class="table-wrap"><table class="related-table"><thead><tr>' +
       sortHeader('keyword', '연관 키워드') +
       sortHeader('volume', '월간 검색량') +
       sortHeader('docs', '문서수') +
       sortHeader('sat', '포화도') +
+      sortHeader('fresh', '상위 글 최신성') +
       sortHeader('comp', '경쟁') +
       '</tr></thead><tbody>';
 
@@ -1529,11 +1637,12 @@
         '<td class="num">' + num(r.monthlyTotal) + '</td>' +
         '<td class="num">' + (d == null ? '<span class="muted">—</span>' : num(d)) + '</td>' +
         '<td class="num sat-cell">' + (sat == null ? '<span class="muted">—</span>' : sat.toFixed(2)) + '</td>' +
+        '<td class="fresh-cell">' + freshSpan(freshFor(r.relKeyword)) + '</td>' +
         '<td><span class="comp ' + compClass(r.compIdx) + '">' + esc(r.compIdx || '—') + '</span></td>' +
         '</tr>';
     });
     html += '</tbody></table></div>';
-    html += '<p class="note">' + (hasDocs ? '문서수는 네이버 검색 API 기준, 상위 10개 키워드만 조회합니다. 표는 옆으로 넘겨서 나머지 열도 볼 수 있어요.' : '문서수·포화도는 네이버 검색 API 키를 넣으면 함께 채워집니다.') + ' 표의 키워드를 누르면 그 키워드로 다시 조회합니다.</p>';
+    html += '<p class="note">' + (hasDocs ? '문서수·상위 글 최신성은 네이버 검색 API 기준, 상위 10개 키워드만 조회합니다. 최신성은 그 키워드 상위 10개 글의 평균 발행 시기예요. 초록이면 이번 주(7일 안) 글이 3개 이상이거나 평균 한 달 안, 회색이면 1년 넘은 글이 절반 이상이라는 뜻입니다. 표는 옆으로 넘겨서 나머지 열도 볼 수 있어요.' : '문서수·포화도·상위 글 최신성은 네이버 검색 API 키를 넣으면 함께 채워집니다.') + ' 표의 키워드를 누르면 그 키워드로 다시 조회합니다.</p>';
 
     el.relatedBody.className = '';
     el.relatedBody.innerHTML = html;
@@ -2071,16 +2180,34 @@
     var rows = state.adRows.slice(0, 10);
     if (!rows.length) return;
     var kws = rows.map(function (r) { return r.relKeyword; });
-    post('/doc-count', {
-      keywords: kws, searchClientId: keys.search.clientId, searchClientSecret: keys.search.clientSecret
-    }).then(function (d) {
+
+    // 연관 키워드 한 개당 네이버 호출 1번(display=10). 문서수와 글 발행일이 한 응답에 같이 온다.
+    // 워커·네이버에 한꺼번에 몰리지 않도록 5개씩 나눠 부른다.
+    function step(i) {
       if (token !== searchToken) return;
-      state.relatedDocs = d.counts || {};
-      renderRelated();
-      renderSummary();
-    }, function () {
-      /* 문서수는 없어도 나머지는 보여준다 */
-    });
+      if (i >= kws.length) {
+        renderRelated();
+        renderSummary();
+        return;
+      }
+      var slice = kws.slice(i, i + 5);
+      Promise.all(slice.map(function (kw) {
+        return post('/keyword-detail', {
+          keyword: kw, searchClientId: keys.search.clientId, searchClientSecret: keys.search.clientSecret, display: 10
+        }).then(function (d) {
+          if (token !== searchToken) return;
+          state.relatedDocs[kw] = d.total || 0;
+          state.relatedFresh[kw] = (d.posts || []).map(function (p) { return p.postDate; });
+        }, function () {
+          /* 문서수·최신성은 없어도 나머지는 보여준다 */
+        });
+      })).then(function () {
+        if (token !== searchToken) return;
+        renderRelated();
+        if (i + 5 < kws.length) step(i + 5);
+      });
+    }
+    step(0);
   }
 
   /* ---------------------------------------------------------- 샘플 */
@@ -2104,6 +2231,24 @@
     });
     var docsMap = {};
     related.forEach(function (r) { docsMap[normKw(r[0])] = r[2]; });
+
+    // 연관 키워드마다 '며칠 전에 올라온 상위 10개 글' 예시 — 표에서 초록(최근)·회색(오래됨)이 같이 보이게
+    var freshAges = [
+      ['레몬즙 효능', [1, 2, 4, 9, 15, 27, 43, 71, 85, 102]],
+      ['레몬수', [12, 53, 88, 133, 175, 216, 265, 310, 359, 405]],
+      ['유기농 레몬즙', [120, 300, 420, 500, 590, 660, 760, 880, 950, 1020]],
+      ['레몬즙 스틱', [0, 3, 6, 11, 17, 32, 45, 68, 81, 95]],
+      ['레몬즙 부작용', [410, 520, 590, 700, 760, 830, 900, 980, 1080, 1160]],
+      ['레몬즙 하루', [9, 40, 96, 150, 190, 240, 300, 340, 390, 430]],
+      ['레몬즙 디톡스', [5, 8, 12, 19, 26, 33, 41, 52, 64, 79]],
+      ['레몬물', [20, 44, 70, 110, 160, 205, 255, 300, 342, 380]],
+      ['레몬즙 추천', [2, 6, 10, 16, 25, 39, 58, 74, 96, 130]],
+      ['레몬즙 보관', [700, 820, 900, 980, 1050, 1120, 1200, 1280, 1360, 1450]]
+    ];
+    var freshMap = {};
+    freshAges.forEach(function (pair) {
+      freshMap[normKw(pair[0])] = pair[1].map(daysAgoLabel);
+    });
 
     var posts = [
       ['레몬즙 효능 3가지, 공복에 마셔도 될까', '샘플건강노트', 'sample_health', '2026.12.09', ['최적2', 'opt2'], 1840, 6],
@@ -2131,6 +2276,7 @@
       docs: 1340,
       relatedRows: rows,
       relatedDocs: docsMap,
+      relatedFresh: freshMap,
       posts: posts
     };
   })();
@@ -2331,7 +2477,7 @@
     if (!b) return;
     var key = b.getAttribute('data-sort');
     if (state.sort.key === key) state.sort.dir = -state.sort.dir;
-    else { state.sort.key = key; state.sort.dir = (key === 'keyword') ? 1 : -1; }
+    else { state.sort.key = key; state.sort.dir = (key === 'keyword' || key === 'fresh') ? 1 : -1; }
     renderRelated();
   });
 
